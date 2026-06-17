@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Circular Digital Clock</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #111;
+      font-family: Arial, sans-serif;
+      color: white;
+    }
+
+    .watch {
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: #000;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: inset 0 0 20px rgba(255,255,255,0.1);
+    }
+
+    /* Centered time group */
+    .time-display {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 2;
+    }
+
+    .hour {
+      font-size: 80px;
+      font-weight: bold;
+    }
+
+    .min-sec {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      font-size: 22px;
+      line-height: 1.2;
+      opacity: 0.85;
+    }
+
+    /* Moving highlight only */
+    .highlight {
+      position: absolute;
+      width: 44px;
+      height: 26px;
+      border: 2px solid #00ffea;
+      border-radius: 14px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 12px;
+      font-weight: bold;
+      color: #00ffea;
+      background: rgba(0, 255, 234, 0.1);
+      transform-origin: center 160px;
+      transition: transform 0.8s ease-in-out;
+    }
+  </style>
+</head>
+<body>
+  <div class="watch">
+    <!-- Centered time display -->
+    <div class="time-display">
+      <div class="hour" id="hour">10</div>
+      <div class="min-sec">
+        <div id="minute">53</div>
+        <div id="second">50</div>
+      </div>
+    </div>
+
+    <!-- Moving highlight -->
+    <div class="highlight" id="highlight">00</div>
+  </div>
+
+  <script>
+    const hourEl = document.getElementById("hour");
+    const minuteEl = document.getElementById("minute");
+    const secondEl = document.getElementById("second");
+    const highlight = document.getElementById("highlight");
+
+    function updateClock() {
+      const now = new Date();
+      const h = now.getHours();
+      const m = now.getMinutes();
+      const s = now.getSeconds();
+
+      // Update text
+      hourEl.innerText = h.toString().padStart(2, "0");
+      minuteEl.innerText = m.toString().padStart(2, "0");
+      secondEl.innerText = s.toString().padStart(2, "0");
+
+      // Move highlight for minutes
+      const minuteAngle = m * 6 + (s / 60) * 6; // smooth rotation
+      highlight.innerText = m.toString().padStart(2, "0");
+      highlight.style.transform = `rotate(${minuteAngle}deg) translateY(-160px) rotate(-${minuteAngle}deg)`;
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>
